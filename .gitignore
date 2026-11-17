@@ -36,6 +36,7 @@ Thumbs.db
 .config/nvim/.git
 .config/nvim/
 .config/noctalia/plugins/
+.config/niri/yay/
 
 # tmux plugins (clonati da install.sh: TPM + kanagawa-tmux)
 .config/tmux/plugins/
