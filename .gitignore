@@ -8,7 +8,11 @@ Thumbs.db
 *.tmp
 *.bak
 *.orig
-# Keep these JSON files (they're part of configs you want to track)
+# Ignore all JSON by default...
+*.json
+
+# ...but keep these specific JSON configs. service.json (OpenCode auth secret)
+# and any other .json not listed here stay ignored.
 !lazy-lock.json
 !package.json
 !tsconfig.json
@@ -16,9 +20,7 @@ Thumbs.db
 !cli.json
 !manifest.json
 !metadata.desktop
-
-# Ignore all other JSON
-*.json
+!.config/opencode/themes/*.json
 
 # Ignore logs
 *.log

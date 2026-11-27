@@ -1,0 +1,205 @@
+/* ============================================================
+   Firefox rice — "one-liner" + One Dark / pure-black theme
+   Matches: niri + noctalia (Eldritch / One Dark Warmer)
+   Fonts: Noto Sans (UI) · JetBrains Mono Nerd (urlbar)
+
+   One-liner grid layout adapted from MrOtherGuy:
+   https://github.com/MrOtherGuy/firefox-csshacks/blob/master/chrome/oneline_toolbar.css
+   (MPL 2.0) — requires Firefox 133+
+   ============================================================ */
+
+:root {
+  /* palette */
+  --bg:          #0D0C0C;   /* window background              */
+  --surface:     #1E2127;   /* toolbar / panel surface        */
+  --surface-2:   #252931;   /* hover / selected surface       */
+  --border:      #2f3339;   /* focus ring / borders (niri)    */
+  --fg:          #ABB2BF;   /* primary text                   */
+  --fg-dim:      #5C6370;   /* dim text                       */
+  --accent:      #61AFEF;   /* blue                           */
+  --accent-2:    #56B6C2;   /* cyan (folders)                 */
+  --green:       #98C379;
+  --magenta:     #C678DD;
+  --red:         #E06C75;
+  --yellow:      #E5C07B;
+  --selection:   #3E4451;
+
+  --radius:      12px;
+  --font-ui:     "Noto Sans", "Noto Sans CJK SC", sans-serif;
+  --font-mono:   "JetBrains Mono Nerd", monospace;
+
+  /* one-liner split: [urlbar (full) | tabs (right, compact)] */
+  --uc-oneline-toolbar-split: 1fr minmax(200px, 400px);
+
+  /* dark popups */
+  --arrowpanel-background: var(--surface);
+  --arrowpanel-color: var(--fg);
+  --arrowpanel-border-color: var(--border);
+  --arrowpanel-border-radius: 12px;
+  --panel-background: var(--surface);
+  --panel-color: var(--fg);
+  --panel-border-color: var(--border);
+}
+
+/* ---------- base ---------- */
+#main-window,
+#navigator-toolbox {
+  background: var(--bg) !important;
+}
+
+#navigator-toolbox {
+  padding: 6px !important;
+  font-family: var(--font-ui) !important;
+}
+
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar,
+.tab-label,
+.toolbarbutton-text {
+  font-family: var(--font-ui) !important;
+}
+
+/* ---------- one-liner grid layout ---------- */
+@media not -moz-pref("sidebar.verticalTabs") {
+  :root:not([chromehidden~="toolbar"]) #navigator-toolbox {
+    display: grid;
+    grid-template-columns: var(--uc-oneline-toolbar-split);
+  }
+  #toolbar-menubar,
+  #PersonalToolbar,
+  .global-notificationbox,
+  #notifications-toolbar,
+  #tab-notification-deck {
+    grid-column: 1/3;
+  }
+  :root[sizemode="fullscreen"] #toolbar-menubar {
+    min-height: 0 !important;
+  }
+  #nav-bar {
+    border-top: none !important;
+  }
+  #TabsToolbar,
+  #nav-bar {
+    grid-row: 2/3;
+  }
+  #main-window#main-window[sizemode="fullscreen"] .titlebar-spacer,
+  #nav-bar > :is(.titlebar-buttonbox-container, .titlebar-spacer),
+  #TabsToolbar > :is(.titlebar-buttonbox-container, .titlebar-spacer) {
+    display: none !important;
+  }
+}
+
+/* ---------- tabs on the right ---------- */
+#nav-bar,
+#toolbar-menubar {
+  order: -1;
+}
+
+/* ---------- floating segmented bar: urlbar | tabs ---------- */
+#TabsToolbar {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-inline-start: none !important;
+  border-radius: 0 var(--radius) var(--radius) 0 !important;
+  padding-inline: 6px !important;
+  box-shadow: none !important;
+}
+
+#nav-bar {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-inline-end: none !important;
+  border-radius: var(--radius) 0 0 var(--radius) !important;
+  padding-inline: 6px !important;
+  box-shadow: none !important;
+}
+
+/* ---------- tabs ---------- */
+.tabbrowser-tab {
+  min-height: 32px !important;
+  max-height: 32px !important;
+}
+
+.tab-background {
+  border-radius: 8px !important;
+  margin-block: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.tabbrowser-tab:hover .tab-background {
+  background: var(--surface-2) !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+  background: var(--surface-2) !important;
+  box-shadow: inset 0 -2px 0 0 var(--accent) !important;
+}
+
+.tab-label {
+  color: var(--fg-dim) !important;
+}
+
+.tabbrowser-tab[selected] .tab-label {
+  color: var(--fg) !important;
+}
+
+.tab-close-button {
+  fill: var(--fg-dim) !important;
+}
+
+.tab-close-button:hover {
+  fill: var(--red) !important;
+}
+
+/* ---------- url bar ---------- */
+#urlbar {
+  --urlbar-height: 28px;
+}
+
+#urlbar-background {
+  background: var(--bg) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+#urlbar[focused] #urlbar-background,
+#urlbar[open] #urlbar-background {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 1px var(--accent) !important;
+}
+
+#urlbar-input {
+  font-family: var(--font-mono) !important;
+  font-size: 13px !important;
+  color: var(--fg) !important;
+}
+
+#urlbar .search-one-offs,
+.urlbarView {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+/* ---------- minimal cleanup ---------- */
+#alltabs-button {
+  display: none !important;
+}
+
+/* ---------- find bar (floating, rounded) ---------- */
+findbar {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  margin: 6px !important;
+}
+
+/* ---------- scrollbars (chrome) ---------- */
+:root {
+  scrollbar-color: var(--fg-dim) var(--surface) !important;
+  scrollbar-width: thin;
+}

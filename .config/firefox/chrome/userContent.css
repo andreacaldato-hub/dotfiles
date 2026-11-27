@@ -1,0 +1,37 @@
+/* ============================================================
+   Firefox rice — userContent.css
+   Dark internal pages, no white flash, thin dark scrollbars.
+   Matches: niri + noctalia (One Dark / pure black)
+   ============================================================ */
+
+/* blank page -> pure black (no white flash) */
+@-moz-document url("about:blank") {
+  html:root {
+    background: #0D0C0C !important;
+  }
+}
+
+/* dark new tab / home backgrounds (forced dark handles most of this) */
+@-moz-document url-prefix("about:home"), url-prefix("about:newtab") {
+  :root {
+    --newtab-background-color: #0D0C0C !important;
+    --newtab-background-color-secondary: #1E2127 !important;
+    --newtab-text-primary-color: #ABB2BF !important;
+    --newtab-primary-action-background: #61AFEF !important;
+    --newtab-primary-action-text: #0D0C0C !important;
+    --newtab-element-hover-color: #252931 !important;
+    --newtab-border-primary-color: #2f3339 !important;
+  }
+  body {
+    background-color: #0D0C0C !important;
+  }
+}
+
+/* thin dark scrollbars on web content */
+:root {
+  scrollbar-color: #5C6370 #1E2127 !important;
+}
+
+* {
+  scrollbar-width: thin !important;
+}

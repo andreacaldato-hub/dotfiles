@@ -202,8 +202,8 @@ source "$_zoxide_cache"
 #fi
 export PATH="$HOME/.aftman/bin:$PATH"
 
-# opencode
-export PATH=/home/andrea/.opencode/bin:$PATH
+# opencode (v2) is installed via pacman and already on PATH — no extra entry needed.
+# (The old /home/andrea/.opencode/bin path was a v1 leftover and no longer exists.)
 
 # Vivado 2022.1 — lazy-loaded: only source settings64.sh on first use.
 # Add a wrapper below if you also invoke other tools (xsim, xelab, xsct, ...).
