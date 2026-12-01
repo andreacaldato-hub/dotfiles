@@ -5,9 +5,14 @@ else
   selected=$( (
     echo "$HOME"
 
-    # 1. Scansiona $HOME (escludendo .local e la cartella dotfiles)
+    # 1. Scansiona $HOME (escludendo nascoste, dotfiles e cartelle pesanti)
     fd --type d --max-depth 6 --hidden --no-ignore \
-      --exclude '{.*,Vivado,fvm,qylock,Xilinx}' \
+      --exclude '.*' \
+      --exclude '{Vivado,fvm,qylock,Xilinx,others,Info,dotfiles,Downloads}' \
+      --exclude 'MyBeep/*' \
+      --exclude 'personal/documenti' \
+      --exclude 'personal/lavoro' \
+      --exclude 'Java_Course/*' \
       . "$HOME"
 
     # 2. Mostra e scansiona ~/dotfiles (senza escludere .local al suo interno)
@@ -15,6 +20,7 @@ else
       echo "$HOME/dotfiles"
       fd --type d --max-depth 6 --hidden --no-ignore \
         --exclude '{.git,.cache,.cargo,.oh-my-zsh,.ssh,.gnupg,.m2,.sts4,qylock,paru,.npm}' \
+        --exclude '.config/*/*' \
         . "$HOME/dotfiles"
     fi
 
