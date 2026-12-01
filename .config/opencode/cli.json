@@ -30,3 +30,13 @@
     "turn_tokens": true
   }
 }
+
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/hungerg-free",
+  "agent": {
+    "max_tool_calls": 200,
+    "auto_compact": true,
+    "context_window": 1000000
+  }
+}
