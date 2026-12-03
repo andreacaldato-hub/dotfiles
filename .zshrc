@@ -9,7 +9,7 @@ fi
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
-export QT_QPA_PLATFORM=xcb
+export QT_QPA_PLATFORM="wayland;xcb"
 # =============================
 # ZINIT
 # =============================
@@ -24,7 +24,13 @@ source "${ZINIT_HOME}/zinit.zsh"
 # =============================
 zinit light zsh-users/zsh-completions
 autoload -Uz compinit
-compinit
+_zcompdump_stale=(~/.zcompdump(Nmh+24))
+if [[ ! -f ~/.zcompdump ]] || (( ${#_zcompdump_stale} )); then
+  compinit
+else
+  compinit -C
+fi
+unset _zcompdump_stale
 # Plugins that require completion
 zinit light Aloxaf/fzf-tab
 # Other plugins
@@ -39,8 +45,6 @@ zinit snippet OMZL::git.zsh
 zinit snippet OMZP::git
 zinit snippet OMZP::sudo
 zinit snippet OMZP::archlinux
-zinit snippet OMZP::kubectl
-zinit snippet OMZP::kubectx
 zinit snippet OMZP::command-not-found
 zinit cdreplay -q
 zinit ice wait"0" lucid
@@ -48,6 +52,7 @@ zinit light zsh-users/zsh-syntax-highlighting
 # =============================
 # KEYBINDINGS
 # =============================
+bindkey '^F' autosuggest-accept
 bindkey -M viins '^F' autosuggest-accept
 bindkey '^p' history-search-backward
 bindkey '^n' history-search-forward
@@ -67,6 +72,7 @@ setopt hist_ignore_all_dups
 setopt hist_save_no_dups
 setopt hist_ignore_dups
 setopt hist_find_no_dups
+typeset -U path PATH
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.local/bin/tmux:$PATH"
 export PATH="$HOME/.local/bin/java:$PATH"
@@ -96,7 +102,7 @@ fi
 
 # 2. Preview per i Comandi di sistema e gli Executable (mostra la pagina MAN)
 zstyle ':fzf-tab:complete:-command-:*' fzf-preview '
-(man \(word ||\)word --help) 2>/dev/null | head -n 100
+(man $word || $word --help) 2>/dev/null | head -n 100
 '
 
 # 3. Preview per le opzioni dei comandi/Sottocomandi (es. git, systemctl)
@@ -104,7 +110,7 @@ zstyle ':fzf-tab:complete:*:options' fzf-preview 'echo $desc'
 zstyle ':fzf-tab:complete:*:argument-1' fzf-preview 'echo $desc'
 
 # 4. Preview per le Variabili d'Ambiente (es. $PATH)
-zstyle ':fzf-tab:complete:(-command-|-parameter-|-brace-parameter-):*' fzf-preview '
+zstyle ':fzf-tab:complete:(-parameter-|-brace-parameter-):*' fzf-preview '
 echo ${(P)word}
 '
 
@@ -152,11 +158,8 @@ take() { mkdir -p "$1" && cd "$1"; }
 # export LANG=en_US.UTF-8
 
 # Preferred editor for local and remote sessions
-# if [[ -n $SSH_CONNECTION ]]; then
-#   export EDITOR='vim'
-# else
-#   export EDITOR='nvim'
-# fi
+export EDITOR='nvim'
+export VISUAL='nvim'
 # FZF + TMUX helpers (~/.local/bin/)
 bindkey -s '^[G' 'tmux-gitrepo\n'
 bindkey -s '^[T' 'tmux-sessionizer\n'
@@ -176,8 +179,8 @@ bindkey -s '^[F' 'tmux-switch\n'
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-alias ll="eza -l --icons --long --git --group-directories-first"
-alias la="eza -la --icons --long --git --group-directories-first"
+alias ll="eza --icons --long --git --group-directories-first"
+alias la="eza -a --icons --long --git --group-directories-first"
 alias neofetch="clear && neofetch"
 # alias cd="z"
 
@@ -216,8 +219,3 @@ vitis() { _vivado vitis "$@"; }
 vitis_hls() { _vivado vitis_hls "$@"; }
 # Fix: finestra bianca/vuota sotto compositor Wayland non-reparenting (niri, sway, ...)
 export _JAVA_AWT_WM_NONREPARENTING=1
-# Esegui il fetch solo se NON proviene da una shortcut/script
-#NO_FETCH=1 tmux new-session -d -s "$session_name" -c "$selected"
-#if [[ -z "$NO_FETCH" ]]; then
-#neofetch
-#fi

@@ -8,7 +8,7 @@ else
     # 1. Scansiona $HOME (escludendo nascoste, dotfiles e cartelle pesanti)
     fd --type d --max-depth 6 --hidden --no-ignore \
       --exclude '.*' \
-      --exclude '{Vivado,fvm,qylock,Xilinx,others,Info,dotfiles,Downloads}' \
+      --exclude '{Games,Vivado,fvm,qylock,Xilinx,others,Info,dotfiles,Downloads}' \
       --exclude 'MyBeep/*' \
       --exclude 'personal/documenti' \
       --exclude 'personal/lavoro' \
@@ -33,7 +33,7 @@ selected="${selected%/}"
 session_name=$(basename "$selected" | tr '.:' '__')
 
 # Se la sessione non esiste, la crea
-if ! tmux has-session -t "$session_name" 2>/dev/null; then
+if ! tmux has-session -t "=$session_name" 2>/dev/null; then
   # Se la cartella non è accessibile al tuo utente normale (richiede root)
   if [[ ! -r "$selected" || ! -x "$selected" ]]; then
     # Esegue sudo per accedere alla cartella, ma avvia la shell col TUO utente e le SUE configurazioni
@@ -44,4 +44,4 @@ if ! tmux has-session -t "$session_name" 2>/dev/null; then
 fi
 
 # Switch o attach alla sessione
-[[ -n "$TMUX" ]] && tmux switch-client -t "$session_name" || tmux attach -t "$session_name"
+[[ -n "$TMUX" ]] && tmux switch-client -t "=$session_name" || tmux attach -t "=$session_name"

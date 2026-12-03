@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# newjava: crea la struttura di un progetto Java compatibile con jdtls
+# autojava: crea la struttura di un progetto Java compatibile con jdtls
 # Uso:
-#   newjava nome_progetto   -> crea ./nome_progetto e ci mette tutto dentro
-#   newjava                 -> usa la cartella corrente
+#   autojava nome_progetto   -> crea ./nome_progetto e ci mette tutto dentro
+#   autojava                 -> usa la cartella corrente
 set -euo pipefail
 
 if [ $# -ge 1 ]; then

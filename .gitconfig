@@ -1,0 +1,21 @@
+[user]
+	email = andreacaldato6@gmail.com
+	name = andreacaldato-hub
+
+[core]
+	editor = nvim
+
+[init]
+	defaultBranch = main
+
+[pull]
+	rebase = true
+
+[fetch]
+	prune = true
+
+[diff]
+	colorMoved = default
+
+[rerere]
+	enabled = true

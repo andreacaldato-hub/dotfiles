@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
 # Shorten the pane path shown in the tmux status bar.
-# Usage: short-path.sh "/path/to/directory"
+# Usage: short-path.sh [--with-git] "/path/to/directory"
 
-path="${1:-}"
+with_git=0
+if [[ "${1:-}" == "--with-git" ]]; then
+  with_git=1
+  shift
+fi
+
+orig_path="${1:-}"
+path="$orig_path"
 home="${HOME:-}"
 
 # Replace the home directory with ~
@@ -28,3 +35,10 @@ if (( ${#path} > max )); then
 fi
 
 printf '%s' "$path"
+
+if (( with_git )) && [[ -n "$orig_path" && -d "$orig_path" ]]; then
+  branch="$(git -C "$orig_path" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+  if [[ -n "$branch" ]]; then
+    printf ' #[fg=terminal]on #[fg=magenta] %s' "$branch"
+  fi
+fi

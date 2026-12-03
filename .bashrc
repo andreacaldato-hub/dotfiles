@@ -22,7 +22,8 @@ alias gpl='git pull'
 # ----------------------
 # Useful environment variables
 # ----------------------
-export EDITOR=nano
+export EDITOR=nvim
+export VISUAL=nvim
 export HISTSIZE=5000
 export HISTFILESIZE=10000
 export HISTCONTROL=ignoredups:erasedups
@@ -31,7 +32,14 @@ shopt -s histappend
 # ----------------------
 # PATH additions (example)
 # ----------------------
-export PATH="$HOME/bin:$PATH"
+case ":$PATH:" in
+    *":$HOME/bin:"*) ;;
+    *) export PATH="$HOME/bin:$PATH" ;;
+esac
+case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
 
 # ----------------------
 # Enable color for ls

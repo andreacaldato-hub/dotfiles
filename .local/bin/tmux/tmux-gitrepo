@@ -13,12 +13,12 @@ dir=$(fd --hidden --no-ignore --max-depth 8 '^HEAD$' ~ |
     }
   " |
   xargs -P8 -I{} bash -c '
-    url=$(git -C "{}" remote get-url origin 2>/dev/null)
+    url=$(git -C "$1" remote get-url origin 2>/dev/null)
     if [[ "$url" == *"github.com:andreacaldato-hub/"* ]] || \
        [[ "$url" == *"github.com/andreacaldato-hub/"* ]]; then
-      echo "{}"
+      printf "%s\n" "$1"
     fi
-  ' |
+  ' _ {} |
   fzf --color='hl:#CBA85E,hl+:#CBA85E' --no-preview --ansi --prompt $'\033[36m Git: \033[0m')
 [[ -z "$dir" ]] && exit 0
-tmux-sessionizer "$dir"
+"$(dirname "$0")/tmux-sessionizer" "$dir"

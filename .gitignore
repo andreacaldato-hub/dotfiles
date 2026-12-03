@@ -18,6 +18,7 @@ Thumbs.db
 !tsconfig.json
 !*.config.json
 !cli.json
+!opencode.json
 !manifest.json
 !metadata.desktop
 !.config/opencode/themes/*.json
@@ -35,10 +36,8 @@ Thumbs.db
 
 # Ignore eza-themes folder
 .config/eza/eza-themes/
-.config/nvim/.git
 .config/nvim/
 .config/noctalia/plugins/
-.config/niri/yay/
 
-# tmux plugins (clonati da install.sh: TPM + kanagawa-tmux)
+# tmux plugins (TPM + kanagawa-tmux)
 .config/tmux/plugins/

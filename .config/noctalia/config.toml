@@ -28,6 +28,20 @@ enabled = true
     [calendar.account.polimi]
     type = "google"
 
+    [calendar.account.esami]
+    type = "vdir"
+    name = "Esami Ingegneria Informatica 2027"
+    path = "/home/andrea/.local/share/noctalia/calendars"
+    calendars = ["esami"]
+    color = "#7C3AED"
+
+    [calendar.account.lezioni]
+    type = "vdir"
+    name = "Lezioni PoliMi 2026/27"
+    path = "/home/andrea/.local/share/noctalia/calendars"
+    calendars = ["lezioni"]
+    color = "#2563EB"
+
 [config]
 
 [control_center]

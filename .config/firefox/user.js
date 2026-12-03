@@ -18,7 +18,7 @@ user_pref("layout.css.prefers-color-scheme.content-override", 0); // 0 = force d
 
 // ---------- fonts (Noto Sans UI / JetBrains Mono) ----------
 user_pref("font.name.sans-serif.x-western", "Noto Sans");
-user_pref("font.name.monospace.x-western", "JetBrains Mono Nerd");
+user_pref("font.name.monospace.x-western", "JetBrainsMono Nerd Font");
 
 // ---------- tabs ----------
 user_pref("browser.tabs.tabMinWidth", 80);

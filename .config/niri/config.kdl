@@ -37,8 +37,8 @@ layout {
 
     preset-column-widths {
         proportion 0.33333
-        proportion 0.8
         proportion 0.66667
+        proportion 0.8
     }
 
     default-column-width { proportion 0.5; }
@@ -71,6 +71,9 @@ spawn-at-startup "noctalia"
 
 // Preload Loupe in background so images open instantly
 spawn-at-startup "loupe" "--gapplication-service"
+
+// WeBeep Sync: avvio automatico al login; se manca il token apre il login CieID
+spawn-at-startup "/home/andrea/.local/bin/avvio_weSync.sh"
 
 // ───────────── Animations ─────────────
 animations {
@@ -167,7 +170,7 @@ window-rule {
 binds {
     // ── Apps ──
     Super+S               hotkey-overlay-title="Settings"                     { spawn-sh "noctalia msg settings-open"; }
-    Super+N               hotkey-overlay-title="Settings"                     { spawn-sh "noctalia msg settings-open-network"; }
+    Super+N               hotkey-overlay-title="Network settings"             { spawn-sh "noctalia msg settings-open-network"; }
     Super+Return          hotkey-overlay-title="Terminal"                     { spawn "alacritty"; }
     Super+F               hotkey-overlay-title="Browser"                      { spawn "firefox"; }
     Super+E               hotkey-overlay-title="File manager"                 { spawn "ski"; }
@@ -178,7 +181,7 @@ binds {
     Super+Shift+W         hotkey-overlay-title="Wallpapers (Wallhaven)"       { spawn-sh "noctalia msg panel-toggle noctalia/wallhaven:browser"; }
 
     // ── Tools ──
-    Super+Shift+S               hotkey-overlay-title="Screenshot"                   { spawn "~/.config/niri/scripts/screenshot.sh"; }
+    Super+Shift+S               hotkey-overlay-title="Screenshot"                   { screenshot; }
     // hyprpicker 0.4.8 needs ext-image-copy-capture (missing in niri 26.04): using local 0.4.7 (wlr-screencopy)
     Super+P               hotkey-overlay-title="Color picker"                 { spawn-sh "~/.local/bin/hyprpicker -a"; }
 
@@ -188,14 +191,18 @@ binds {
     Super+Alt+L           hotkey-overlay-title="Lock screen"                  { spawn-sh "noctalia msg session lock"; }
 
     // ── Audio ──
-    Super+Shift+Equal     hotkey-overlay-title="Volume +10%"                  { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
-    Super+Shift+Minus     hotkey-overlay-title="Volume -10%"                  { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
-    Super+M               hotkey-overlay-title="Mute audio"                   { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-    Super+Shift+M         hotkey-overlay-title="Mute microphone"              { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    Super+Shift+Equal     allow-when-locked=true hotkey-overlay-title="Volume +10%"     { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
+    Super+Shift+Minus     allow-when-locked=true hotkey-overlay-title="Volume -10%"     { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
+    Super+M               allow-when-locked=true hotkey-overlay-title="Mute audio"      { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    Super+Shift+M         allow-when-locked=true hotkey-overlay-title="Mute microphone" { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    XF86AudioRaiseVolume  allow-when-locked=true hotkey-overlay-title="Volume +5%"      { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
+    XF86AudioLowerVolume  allow-when-locked=true hotkey-overlay-title="Volume -5%"      { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
+    XF86AudioMute         allow-when-locked=true hotkey-overlay-title="Mute audio"      { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute      allow-when-locked=true hotkey-overlay-title="Mute microphone" { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
     // ── Brightness ──
-    XF86MonBrightnessUp   hotkey-overlay-title="Brightness +10%"              { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
-    XF86MonBrightnessDown hotkey-overlay-title="Brightness -10%"              { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+    XF86MonBrightnessUp   allow-when-locked=true hotkey-overlay-title="Brightness +10%" { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
+    XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="Brightness -10%" { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
 
     // ── Window: state ──
     Super+Q               hotkey-overlay-title="Close window"                 { close-window; }
@@ -208,11 +215,12 @@ binds {
     Super+Shift+F         hotkey-overlay-title="Maximize column"              { maximize-column; }
     Super+V               hotkey-overlay-title="Window height -10%"           { set-window-height "-10%"; }
     Super+Shift+V         hotkey-overlay-title="Window height +10%"           { set-window-height "+10%"; }
+    Super+R               hotkey-overlay-title="Cycle column width preset"    { switch-preset-column-width; }
     Super+Shift+R         hotkey-overlay-title="Reset window height"          { reset-window-height; }
 
     // ── Window: column stacking ──
-    Super+Comma           hotkey-overlay-title="Horizontal split"             { consume-window-into-column; }
-    Super+Period          hotkey-overlay-title="Vertical split"               { expel-window-from-column; }
+    Super+Comma           hotkey-overlay-title="Consume into column"          { consume-window-into-column; }
+    Super+Period          hotkey-overlay-title="Expel from column"            { expel-window-from-column; }
 
     // ── Focus ──
     Super+H               hotkey-overlay-title="Focus left"                   { focus-column-left; }
@@ -223,6 +231,8 @@ binds {
     // ── Move window / column ──
     Super+Shift+H         hotkey-overlay-title="Move column left"             { move-column-left; }
     Super+Shift+L         hotkey-overlay-title="Move column right"            { move-column-right; }
+    Super+Ctrl+J          hotkey-overlay-title="Move window down"             { move-window-down; }
+    Super+Ctrl+K          hotkey-overlay-title="Move window up"               { move-window-up; }
 
     // ── Workspaces: focus ──
     Super+1               hotkey-overlay-title="Go to workspace 1"            { focus-workspace 1; }
@@ -240,4 +250,9 @@ binds {
     Super+Shift+2         hotkey-overlay-title="Move to workspace 2"          { move-window-to-workspace 2; }
     Super+Shift+3         hotkey-overlay-title="Move to workspace 3"          { move-window-to-workspace 3; }
     Super+Shift+4         hotkey-overlay-title="Move to workspace 4"          { move-window-to-workspace 4; }
+    Super+Shift+5         hotkey-overlay-title="Move to workspace 5"          { move-window-to-workspace 5; }
+    Super+Shift+6         hotkey-overlay-title="Move to workspace 6"          { move-window-to-workspace 6; }
+    Super+Shift+7         hotkey-overlay-title="Move to workspace 7"          { move-window-to-workspace 7; }
+    Super+Shift+8         hotkey-overlay-title="Move to workspace 8"          { move-window-to-workspace 8; }
+    Super+Shift+9         hotkey-overlay-title="Move to workspace 9"          { move-window-to-workspace 9; }
 }
